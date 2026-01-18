@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مواقيت الصلاة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>مواقيت الصلاة</h1>
+
+      <div class="clock-date">
+        <div id="clock"></div>
+        <div id="gregorian-date"></div>
+      </div>
+
+      <div class="city-info">
+        <h2 class="city-name" id="city">المنوفية</h2>
+        <h3 id="date">الجمعة 24 يناير</h3>
+        <span id="quran-verse">فَلَا تَظْلِمُوا فِيهِنَّ أَنْفُسَكُمْ</span>
+      </div>
+
+      <hr />
+
+      <div id="prayer-times">
+        <div class="card">
+          <h3>الفجر 🌅</h3>
+          <p class="time" id="fajr">--:--</p>
+        </div>
+        <div class="card">
+          <h3>الشروق 🌄</h3>
+          <p class="time" id="sun">--:--</p>
+        </div>
+        <div class="card">
+          <h3>الظهر ☀️</h3>
+          <p class="time" id="dhuhr">--:--</p>
+        </div>
+        <div class="card">
+          <h3>العصر 🌤️</h3>
+          <p class="time" id="asr">--:--</p>
+        </div>
+        <div class="card">
+          <h3>المغرب 🌇</h3>
+          <p class="time" id="maghrib">--:--</p>
+        </div>
+        <div class="card">
+          <h3>العشاء 🌌</h3>
+          <p class="time" id="isha">--:--</p>
+        </div>
+      </div>
+
+      <div class="city-selector">
+        <label for="cities">
+          اختر مدينتك:
+          <i class="fa-solid fa-location-dot"></i>
+        </label>
+        <div class="select-wrapper">
+          <select name="cities" id="cities">
+
+          </select>
+          <div class="icon-container">
+            <i class="fa-solid fa-caret-down"></i>
+          </div>
+        </div>
+      </div>
+
+      <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+      <script src="app.js"></script>
+    </main>
+  </body>
+</html>

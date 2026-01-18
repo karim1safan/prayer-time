@@ -1,0 +1,218 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap');
+
+:root {
+  --primary: #2f855a;
+  --secondary: #e6fffa;
+  --bg: #f7fafc;
+  --card-bg: #ffffff;
+  --text: #1a202c;
+  --muted: #718096;
+  --border: #e2e8f0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Cairo", sans-serif;
+  background: linear-gradient(135deg, #edf2f7, #e6fffa);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 0.8rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Clock */
+.clock-date {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+#clock {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.clock-date #gregorian-date {
+  font-weight: bold;
+  color: #718096;
+  position: relative;
+  padding-bottom: 5px;
+}
+.clock-date #gregorian-date::after {
+  content: "";
+  width: 60%;
+  height: 2px;
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  background: linear-gradient(90deg, transparent, #2f855a, transparent);
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+  /* City info */
+.city-info {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.city-info span {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+  color: #2f855a;
+  text-align: center;
+  font-family: "Amiri Quran", serif;
+  line-height: 1.5;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  background-color: rgba(47, 133, 90, 0.1);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  transition: all 0.3s;
+  font-weight: bold;
+}
+
+.city-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+#date {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 1.2rem 0;
+}
+
+/* Prayer times grid */
+#prayer-times {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.card {
+  background: var(--secondary);
+  border-radius: 14px;
+  padding: 0.8rem;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 0.3rem;
+}
+
+.card .time {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* City selector */
+.city-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  min-width: 250px;
+  margin-top: 1rem;
+
+}
+
+
+.city-selector label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+
+.select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.city-selector select {
+  border: none;
+  appearance: none;
+  padding: 0 40px 0 15px;
+  width: 100%;
+  height: 50px;
+  background: linear-gradient(135deg, #227b7b, #2f9e9e);
+  color: white;
+  font-size: 1rem;
+  font-family: inherit;
+  border-radius: 10px;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  transition: 0.3s all;
+}
+
+.city-selector select:hover {
+  background: linear-gradient(135deg, #1e6f6f, #268c8c);
+}
+
+.city-selector select:focus {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4);
+}
+
+.select-wrapper .icon-container {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: white;
+  font-size: 1rem;
+}
+
+@media (max-width: 480px) {
+  #prayer-times {
+    grid-template-columns: 1fr;
+  }
+
+  .city-selector {
+    min-width: 100%;
+  }
+}
